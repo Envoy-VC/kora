@@ -4,7 +4,7 @@ import createJiti from "jiti";
 
 const jiti = createJiti(fileURLToPath(import.meta.url));
 
-jiti("./app/env");
+jiti("./src/env");
 
 /** @type {import("next").NextConfig} */
 const config = {
