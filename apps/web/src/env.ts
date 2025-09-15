@@ -1,14 +1,12 @@
-import { createEnv } from "@t3-oss/env-core";
-import { z } from "zod/v4";
+import { createEnv } from "@t3-oss/env-nextjs";
+import { z } from "zod";
 
 export const env = createEnv({
-  client: {
-    VITE_CONVEX_URL: z.url(),
-  },
-  clientPrefix: "VITE_",
+  client: {},
   emptyStringAsUndefined: true,
-  runtimeEnv: import.meta.env,
+  experimental__runtimeEnv: {},
   server: {
-    PORT: z.coerce.number().min(1).max(65535).default(3000),
+    NODE_ENV: z.enum(["development", "test", "production"]),
   },
+  skipValidation: Boolean(process.env.SKIP_ENV_VALIDATION),
 });
