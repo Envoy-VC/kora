@@ -1,6 +1,7 @@
 export * from "./activity";
 export * from "./bell";
 export * from "./chart-square";
+export * from "./graph";
 export * from "./home";
 export * from "./inbox";
 export * from "./kora";
@@ -15,4 +16,5 @@ export * from "./sidebar-right";
 export * from "./swap";
 export * from "./swap-square";
 export * from "./telescope";
+export * from "./user";
 export * from "./wallet";

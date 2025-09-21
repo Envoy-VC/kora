@@ -1,8 +1,12 @@
 import { Sidebar as SidebarCore } from "@kora/ui/components/sidebar";
 
+import { AccountGroup } from "./account-group";
 import { SidebarHeader } from "./header";
+import { InvestmentsGroup } from "./investments-group";
 import { MainGroup } from "./main-group";
 import { OpenButton } from "./open-button";
+import { OverviewGroup } from "./overview-group";
+import { UtilitiesGroup } from "./utilities-group";
 
 export const Sidebar = () => {
   return (
@@ -14,6 +18,10 @@ export const Sidebar = () => {
       <SidebarHeader />
       <OpenButton />
       <MainGroup />
+      <InvestmentsGroup />
+      <OverviewGroup />
+      <UtilitiesGroup />
+      <AccountGroup />
     </SidebarCore>
   );
 };

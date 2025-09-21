@@ -9,21 +9,15 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@kora/ui/components/sidebar";
-import { ActivityIcon, HomeIcon } from "@kora/ui/icons";
+import { ChartSquareIcon } from "@kora/ui/icons";
 import { cn } from "@kora/ui/lib/utils";
 
 const mainGroupItems = [
   {
     href: "/dashboard",
-    icon: HomeIcon,
+    icon: ChartSquareIcon,
     id: "dashboard",
     title: "Dashboard",
-  },
-  {
-    href: "/",
-    icon: ActivityIcon,
-    id: "trending",
-    title: "Trending",
   },
 ] as const;
 

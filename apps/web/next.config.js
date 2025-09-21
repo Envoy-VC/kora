@@ -8,7 +8,7 @@ jiti("./src/env");
 
 /** @type {import("next").NextConfig} */
 const config = {
-  typedRoutes: true,
+  typedRoutes: false,
 };
 
 export default config;
