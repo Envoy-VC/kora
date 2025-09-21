@@ -6,6 +6,11 @@ export const archivo = Archivo({
   variable: "--archivo",
 });
 
+export const comicFont = localFont({
+  src: "../../public/fonts/comic.ttf",
+  variable: "--comic",
+});
+
 export const codePro = localFont({
   src: [
     {

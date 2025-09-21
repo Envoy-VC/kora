@@ -1,48 +1,53 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@source "../../../../packages/ui/src/**/*.{js,ts,jsx,tsx}";
 
 @custom-variant dark (&:is(.dark *));
+@source "../../../../packages/ui/src/**/*.{js,ts,jsx,tsx}";
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  /* --background: #d8f5e3;          soft mint green background */
+  --background: #d8f5e3; /* soft mint green background */
+  --foreground: #02594c; /* dark forest green text */
+  --card: #ffffff; /* clean white card background */
+  --card-foreground: #02594c; /* dark forest green for text on cards */
+  --popover: #e8f7e5; /* lighter mint popover background */
+  --popover-foreground: #02594c; /* dark forest green for popover text */
+  --primary: #4caf50; /* medium green for buttons, highlights */
+  --primary-foreground: #ffffff; /* white text on primary buttons */
+  --secondary: #ffe082; /* soft yellow accent */
+  --secondary-foreground: #3e3e3e; /* dark gray for contrast on secondary items */
+  --muted: #b7cbb7; /* muted green for disabled or less prominent elements */
+  --muted-foreground: #6d7d6d; /* darker muted text */
+  --accent: #ff8a65; /* soft coral accent for subtle highlights */
+  --accent-foreground: #ffffff; /* white text on accent backgrounds */
+  --destructive: #ef5350; /* soft red for destructive actions */
+  --destructive-foreground: #ffffff; /* white text on destructive elements */
+  --border: #c8e6c9; /* pale green border for subtle separation */
+  --input: #ffffff; /* white input background */
+  --ring: #81c784; /* light green ring focus effect */
+
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  --sidebar: #000000;
+  --sidebar-foreground: #02594c;
+  --sidebar-primary: #558b2f;
+  --sidebar-primary-foreground: #f0fdf4;
+  --sidebar-accent: #ffffff4d;
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: #c8e6c9;
+  --sidebar-ring: #81c784;
+
+  --chart-1: #7cbf4f; /* fresh leafy green */
+  --chart-2: #5a9ed7; /* soft blue accent */
+  --chart-3: #6f7fc3; /* muted indigo */
+  --chart-4: #c7e376; /* soft lime for highlights */
+  --chart-5: #aad468; /* mellow green-yellow tone */
 }
 
 @theme inline {
   --font-sans: var(--archivo);
   --font-code-pro: var(--code-pro);
+  --font-comic: var(--comic);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -89,4 +94,11 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.grid-background {
+  background-image:
+    linear-gradient(to right, #00000019 1px, transparent 1px),
+    linear-gradient(to bottom, #00000019 1px, transparent 1px);
+  background-size: 40px 40px;
 }
