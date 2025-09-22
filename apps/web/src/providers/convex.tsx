@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 
 import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";
 import { ConvexReactClient } from "convex/react";
@@ -14,10 +14,10 @@ const convex = new ConvexReactClient(
   },
 );
 
-export function ConvexClientProvider({ children }: { children: ReactNode }) {
+export const ConvexClientProvider = ({ children }: PropsWithChildren) => {
   return (
     <ConvexBetterAuthProvider authClient={authClient} client={convex}>
       {children}
     </ConvexBetterAuthProvider>
   );
-}
+};
