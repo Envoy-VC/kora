@@ -1,9 +1,9 @@
-import { Button } from "@kora/ui/components/button";
+import { SplashScreen } from "@/components";
 
 const Home = () => {
   return (
-    <div className="bg-[#81ECA6] text-[#02594C]">
-      <Button variant="default">Hello World</Button>
+    <div className="hide-scrollbar bg-[#81ECA6] text-[#02594C]">
+      <SplashScreen />
       <div className="flex h-screen w-screen items-end justify-center">
         <div className="w-full translate-x-12 text-center font-black font-code-pro text-[24rem] uppercase leading-[0.8] tracking-normal">
           Kora

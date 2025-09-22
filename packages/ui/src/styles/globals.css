@@ -102,3 +102,12 @@
     linear-gradient(to bottom, #00000019 1px, transparent 1px);
   background-size: 40px 40px;
 }
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}

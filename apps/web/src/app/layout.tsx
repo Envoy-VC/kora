@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html
-      className={`${codePro.variable} ${archivo.variable} ${comicFont.variable} antialiased`}
+      className={`${codePro.variable} ${archivo.variable} ${comicFont.variable} hide-scrollbar antialiased`}
       lang="en"
     >
       <body>

@@ -484,7 +484,7 @@ const sidebarMenuButtonVariants = cva(
     },
     variants: {
       size: {
-        default: "h-8 rounded-xl text-sm",
+        default: "h-8 rounded-3xl text-sm",
         lg: "h-10 rounded-xl text-base group-data-[collapsible=icon]:p-[10px]!",
         sm: "h-7 rounded-lg text-base",
       },
