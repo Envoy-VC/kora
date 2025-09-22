@@ -1,8 +1,11 @@
 {
   "author": "",
   "dependencies": {
+    "@convex-dev/better-auth": "^0.8.6",
+    "better-auth": "1.3.8",
     "convex": "^1.27.1",
-    "convex-helpers": "^0.1.104"
+    "convex-helpers": "^0.1.104",
+    "viem": "^2.37.7"
   },
   "description": "",
   "devDependencies": {
@@ -12,16 +15,13 @@
     "typescript": "^5.7.3"
   },
   "exports": {
-    ".": {
-      "default": "./dist/index.ts",
-      "types": "./dist/index.ts"
-    }
+    ".": "./api/index.ts"
   },
-  "files": ["dist"],
   "keywords": [],
   "license": "MIT",
   "name": "@kora/backend",
   "scripts": {
+    "better-auth:generate-schema": "cd src/betterAuth && npx @better-auth/cli generate -y",
     "build": "mkdir -p dist && npx convex-helpers ts-api-spec --output-file dist/index",
     "dev": "convex dev",
     "setup": "convex dev --until-success"
