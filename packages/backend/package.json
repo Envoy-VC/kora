@@ -1,0 +1,31 @@
+{
+  "author": "",
+  "dependencies": {
+    "convex": "^1.27.1",
+    "convex-helpers": "^0.1.104"
+  },
+  "description": "",
+  "devDependencies": {
+    "@biomejs/biome": "2.2.4",
+    "@kora/config": "workspace:*",
+    "@types/node": "^22",
+    "typescript": "^5.7.3"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/index.ts",
+      "types": "./dist/index.ts"
+    }
+  },
+  "files": ["dist"],
+  "keywords": [],
+  "license": "MIT",
+  "name": "@kora/backend",
+  "scripts": {
+    "build": "mkdir -p dist && npx convex-helpers ts-api-spec --output-file dist/index",
+    "dev": "convex dev",
+    "setup": "convex dev --until-success"
+  },
+  "type": "module",
+  "version": "0.0.1"
+}
