@@ -1,7 +1,7 @@
 {
   "author": "Vedant Chainani <vedantchainani1084@gmail.com>",
   "devDependencies": {
-    "@biomejs/biome": "2.2.4"
+    "@biomejs/biome": "2.3.5"
   },
   "exports": {
     "./biome": "./biome/base.json",
