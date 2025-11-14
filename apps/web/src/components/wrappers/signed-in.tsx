@@ -7,8 +7,6 @@ import { fetchQuery } from "convex/nextjs";
 
 import { getToken } from "@/lib/auth/server";
 
-export const dynamic = "force-dynamic";
-
 export const SignedIn = async ({ children }: PropsWithChildren) => {
   const token = await getToken();
 
