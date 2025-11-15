@@ -1,5 +1,15 @@
 @fhevm/=node_modules/@fhevm/
+@openzeppelin/=node_modules/@openzeppelin/
 @zama-fhe/=node_modules/@zama-fhe/
+@openzeppelin/confidential-contracts/=dependencies/openzeppelin-confidential-contracts/contracts/
+
 encrypted-types/=node_modules/encrypted-types/
+erc4626-tests/=dependencies/openzeppelin-confidential-contracts/lib/openzeppelin-contracts-upgradeable/lib/erc4626-tests/
 forge-std-1.9.7/=dependencies/forge-std-1.9.7/src/
+forge-std/=dependencies/openzeppelin-confidential-contracts/lib/openzeppelin-contracts-upgradeable/lib/forge-std/src/
+halmos-cheatcodes/=dependencies/openzeppelin-confidential-contracts/lib/openzeppelin-contracts-upgradeable/lib/halmos-cheatcodes/src/
 hardhat/=node_modules/hardhat/
+
+openzeppelin-confidential-contracts/=dependencies/openzeppelin-confidential-contracts/contracts/
+openzeppelin-contracts-upgradeable/=dependencies/openzeppelin-confidential-contracts/lib/openzeppelin-contracts-upgradeable/
+openzeppelin-contracts/=dependencies/openzeppelin-confidential-contracts/lib/openzeppelin-contracts/
