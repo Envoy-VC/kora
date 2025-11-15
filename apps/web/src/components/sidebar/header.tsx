@@ -6,7 +6,6 @@ import { Button } from "@kora/ui/components/button";
 import {
   SidebarHeader as SidebarHeaderCore,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
 } from "@kora/ui/components/sidebar";
@@ -17,30 +16,31 @@ export const SidebarHeader = () => {
   const { open, setOpen, isMobile, setOpenMobile } = useSidebar();
 
   return (
-    <SidebarHeaderCore className="!pt-3">
+    <SidebarHeaderCore className="pt-3!">
       <SidebarMenu>
-        <SidebarMenuItem
-          className={cn(
-            "flex items-center gap-4",
-            open ? "justify-between" : "justify-center",
-          )}
-        >
+        <SidebarMenuItem className="flex justify-between">
           <Link
-            className="group/header-icon flex flex-row items-center"
+            className={cn("flex h-10 items-center justify-start rounded-xl")}
             href="/"
           >
-            <SidebarMenuButton className="!p-0 !m-0 !size-16 flex cursor-pointer items-center justify-center bg-transparent transition-all duration-300 ease-in-out hover:bg-transparent group-hover/header-icon:rotate-3 group-hover/header-icon:scale-[107%] group-data-[collapsible=icon]:size-12! [&>svg]:size-8">
-              <KoraLogo bodyColor="#fff" eyesColor="#000" />
-            </SidebarMenuButton>
             <div
-              className={cn(
-                "font-comic text-3xl text-white uppercase transition-all duration-300 ease-in-out",
-                open ? "inline-flex" : "hidden",
-              )}
+              className="group flex flex-row items-center gap-0 overflow-hidden"
+              data-collapsible="icon"
+              data-open={open}
             >
-              Kora
+              <div className="mx-1 flex size-8 items-center justify-center">
+                <KoraLogo
+                  bodyColor="#fff"
+                  className="size-8"
+                  eyesColor="#000"
+                />
+              </div>
+              <div className="px-2 font-comic text-3xl text-white uppercase group-data-[open=false]:invisible">
+                Kora
+              </div>
             </div>
           </Link>
+
           {open && (
             <Button
               className="justify-self-end"

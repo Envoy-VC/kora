@@ -1,0 +1,5 @@
+@fhevm/=node_modules/@fhevm/
+@zama-fhe/=node_modules/@zama-fhe/
+encrypted-types/=node_modules/encrypted-types/
+forge-std-1.9.7/=dependencies/forge-std-1.9.7/src/
+hardhat/=node_modules/hardhat/

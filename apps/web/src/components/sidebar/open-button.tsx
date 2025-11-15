@@ -14,7 +14,7 @@ export const OpenButton = () => {
 
   if (open) return null;
   return (
-    <SidebarGroup>
+    <SidebarGroup className="absolute right-1/2 bottom-4 translate-x-1/2">
       <SidebarMenu className="flex items-center justify-center">
         <SidebarMenuItem>
           <Button
@@ -31,7 +31,7 @@ export const OpenButton = () => {
           >
             <SidebarRightIcon
               className="size-5 text-sidebar-accent-foreground"
-              strokeWidth={2}
+              strokeWidth={2.5}
             />
           </Button>
         </SidebarMenuItem>

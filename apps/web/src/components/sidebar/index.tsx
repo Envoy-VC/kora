@@ -16,12 +16,12 @@ export const Sidebar = () => {
       variant="floating"
     >
       <SidebarHeader />
-      <OpenButton />
       <MainGroup />
       <InvestmentsGroup />
       <OverviewGroup />
       <UtilitiesGroup />
       <AccountGroup />
+      <OpenButton />
     </SidebarCore>
   );
 };

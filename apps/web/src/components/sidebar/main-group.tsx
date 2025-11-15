@@ -41,7 +41,7 @@ export const MainGroup = () => {
                 className={cn("w-full rounded-full text-base")}
                 href={item.href}
               >
-                <item.icon strokeWidth={3} />
+                <item.icon />
                 <span className="font-medium">{item.title}</span>
               </Link>
             </SidebarMenuButton>

@@ -1,38 +1,39 @@
-node_modules
+dependencies/
 
-# Hardhat files
-/cache
-/artifacts
+# Foundry build artifacts & caches
+out/
+cache/
+cache_forge/
 
-# TypeChain files
-/typechain
-/typechain-types
-/types
+# Forge test artifacts
+test_*.json
+*.dbg.json
 
-# solidity-coverage files
-/coverage
-/coverage.json
+# Env files & secrets 
+.env
+.env.*
+!.env.example
+/*.keystore
 
-# Hardhat Ignition default folder for deployments against a local node
-ignition/deployments/chain-31337
-
-
-# fhevm
-fhevmTemp
-
-# directories
+# Coverage & gas reports
+coverage/
+coverage.json
 .coverage_artifacts
 .coverage_cache
 .coverage_contracts
-build
-tmp
+gas-report.*
 
-# files
+# Logs & temporary files
 *.log
-.DS_Store
-.pnp.*
-coverage.json
-pnpm-lock.yaml
-yarn.lock
+*.tmp
+*.temp
 
-deployments/
+# Local Deployments
+broadcast/**/31337
+
+# FHEVM Output
+fhevmTemp
+
+# Hardhat files
+artifacts/
+typechain/
