@@ -3,14 +3,14 @@ pragma solidity ^0.8.24;
 
 // FHE Imports
 import {FHE, euint64, externalEuint64, ebool} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 import {ISwapHook} from "../interfaces/ISwapHook.sol";
 import {IntentResult} from "../interfaces/IKoraExecutor.sol";
 
 import {IntentLib} from "../libraries/IntentLib.sol";
 
-contract BudgetHook is ISwapHook, SepoliaConfig {
+contract BudgetHook is ISwapHook, ZamaEthereumConfig {
     using IntentLib for IntentLib.Intent;
 
     // =============================================================

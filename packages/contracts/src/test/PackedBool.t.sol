@@ -4,12 +4,14 @@ pragma solidity ^0.8.20;
 import "../libraries/PackedBool.sol";
 
 import {FHE, ebool, euint64, externalEbool} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
-contract PackedBoolTests is SepoliaConfig {
+contract PackedBoolTests is ZamaEthereumConfig {
     euint64 public packed;
     uint64 public length;
     bool[] public unpacked;
+
+    event DecryptionRequested(euint64);
 
     struct EboolArray {
         externalEbool handle;
@@ -33,13 +35,17 @@ contract PackedBoolTests is SepoliaConfig {
     }
 
     function unpackEbools() public {
-        bytes32[] memory cts = new bytes32[](1);
-        cts[0] = FHE.toBytes32(packed);
-        FHE.requestDecryption(cts, this.unpackCallback.selector);
+        FHE.makePubliclyDecryptable(packed);
+        emit DecryptionRequested(packed);
     }
 
-    function unpackCallback(uint256 requestId, uint64 _packed, bytes[] memory signatures) public {
-        FHE.checkSignatures(requestId, signatures);
+    function unpackCallback(uint256 requestId, bytes memory abiEncodedResult, bytes memory decryptionProof) public {
+        bytes32[] memory cts = new bytes32[](1);
+        cts[0] = FHE.toBytes32(packed);
+
+        FHE.checkSignatures(cts, abiEncodedResult, decryptionProof);
+
+        (uint64 _packed) = abi.decode(abiEncodedResult, (uint64));
         unpacked = PackedBool.unpackBools(_packed, length);
     }
 }

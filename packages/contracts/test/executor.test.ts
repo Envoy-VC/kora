@@ -210,8 +210,33 @@ describe("Wrapped Encrypted Token Tests", () => {
       },
     ]);
 
-    await executeTx.wait();
-    await fhevm.awaitDecryptionOracle();
+    const receipt = await executeTx.wait();
+
+    const parsed = receipt?.logs
+      .map((log) => koraExecutor.interface.parseLog(log))
+      .filter((log) => Boolean(log));
+
+    const batchExecutedEvent = parsed?.find(
+      (log) => log?.name === "BatchRequested",
+    );
+
+    if (!batchExecutedEvent) throw new Error("BatchExecuted event not found");
+
+    const id = batchExecutedEvent.args[0] as bigint;
+    const totalIn = batchExecutedEvent.args[2] as string;
+    const packedChecks = batchExecutedEvent.args[3] as string;
+
+    const decryptedResults = await fhevm.publicDecrypt([totalIn, packedChecks]);
+
+    const callbackTx = await koraExecutor
+      .connect(alice)
+      .decryptionCallback(
+        id,
+        decryptedResults.abiEncodedClearValues,
+        decryptedResults.decryptionProof,
+      );
+
+    await callbackTx.wait();
 
     const aliceAfter = await getEncryptedBalances(alice);
     const bobAfter = await getEncryptedBalances(bob);
@@ -280,8 +305,33 @@ describe("Wrapped Encrypted Token Tests", () => {
       },
     ]);
 
-    await executeTx.wait();
-    await fhevm.awaitDecryptionOracle();
+    const receipt = await executeTx.wait();
+
+    const parsed = receipt?.logs
+      .map((log) => koraExecutor.interface.parseLog(log))
+      .filter((log) => Boolean(log));
+
+    const batchExecutedEvent = parsed?.find(
+      (log) => log?.name === "BatchRequested",
+    );
+
+    if (!batchExecutedEvent) throw new Error("BatchExecuted event not found");
+
+    const id = batchExecutedEvent.args[0] as bigint;
+    const totalIn = batchExecutedEvent.args[2] as string;
+    const packedChecks = batchExecutedEvent.args[3] as string;
+
+    const decryptedResults = await fhevm.publicDecrypt([totalIn, packedChecks]);
+
+    const callbackTx = await koraExecutor
+      .connect(alice)
+      .decryptionCallback(
+        id,
+        decryptedResults.abiEncodedClearValues,
+        decryptedResults.decryptionProof,
+      );
+
+    await callbackTx.wait();
 
     const aliceAfter = await getEncryptedBalances(alice);
     const bobAfter = await getEncryptedBalances(bob);

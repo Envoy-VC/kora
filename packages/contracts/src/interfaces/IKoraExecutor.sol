@@ -52,6 +52,8 @@ struct Batch {
     uint256 totalResults;
     /// @dev Total encrypted input amount across all intents in the batch
     euint64 totalIn;
+    /// @dev Total packed boolean array of pre-hook checks
+    euint64 packedChecks;
     /// @dev Whether the batch is currently pending execution
     bool isPending;
 }

@@ -40,8 +40,32 @@ describe("Packed Bool Library Tests", () => {
       .connect(alice)
       .packEbools(encryptedArray.handles, encryptedArray.inputProof);
 
-    await library.connect(alice).unpackEbools();
-    await fhevm.awaitDecryptionOracle();
+    const tx = await library.connect(alice).unpackEbools();
+    const receipt = await tx.wait();
+
+    const parsedLogs = receipt?.logs
+      .map((log) => library.interface.parseLog(log))
+      .filter((log) => Boolean(log));
+
+    const decryptionRequestedEvent = parsedLogs?.find(
+      (log) => log?.name === "DecryptionRequested",
+    );
+
+    if (!decryptionRequestedEvent)
+      throw new Error("DecryptionRequested event not found");
+
+    const packed = decryptionRequestedEvent.args[0] as string;
+
+    const decryptedResults = await fhevm.publicDecrypt([packed]);
+    const callbackTx = await library
+      .connect(alice)
+      .unpackCallback(
+        0n,
+        decryptedResults.abiEncodedClearValues,
+        decryptedResults.decryptionProof,
+      );
+
+    await callbackTx.wait();
     const unpackedBools = await Promise.all(
       array.map((_, i) => library.unpacked(i)),
     );
@@ -70,8 +94,34 @@ describe("Packed Bool Library Tests", () => {
       .connect(alice)
       .packEbools(encryptedArray.handles, encryptedArray.inputProof);
 
-    await library.connect(alice).unpackEbools();
-    await fhevm.awaitDecryptionOracle();
+    const tx = await library.connect(alice).unpackEbools();
+
+    const receipt = await tx.wait();
+
+    const parsedLogs = receipt?.logs
+      .map((log) => library.interface.parseLog(log))
+      .filter((log) => Boolean(log));
+
+    const decryptionRequestedEvent = parsedLogs?.find(
+      (log) => log?.name === "DecryptionRequested",
+    );
+
+    if (!decryptionRequestedEvent)
+      throw new Error("DecryptionRequested event not found");
+
+    const packed = decryptionRequestedEvent.args[0] as string;
+
+    const decryptedResults = await fhevm.publicDecrypt([packed]);
+    const callbackTx = await library
+      .connect(alice)
+      .unpackCallback(
+        0n,
+        decryptedResults.abiEncodedClearValues,
+        decryptedResults.decryptionProof,
+      );
+
+    await callbackTx.wait();
+
     const unpackedBools = await Promise.all(
       array.map((_, i) => library.unpacked(i)),
     );

@@ -2,7 +2,8 @@
 pragma solidity ^0.8.24;
 
 import {FHE, euint64, ebool} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
@@ -20,7 +21,7 @@ import "./interfaces/ISwapHook.sol";
 import "./libraries/IntentLib.sol";
 import "./libraries/PackedBool.sol";
 
-contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
+contract KoraExecutor is IKoraExecutor, Ownable, ZamaEthereumConfig {
     using IntentLib for IntentLib.Intent;
 
     // =============================================================
@@ -147,7 +148,7 @@ contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
      * @param requestId Unique identifier for the batch request
      * @param batchSize Number of intents in the batch
      */
-    event BatchRequested(uint256 indexed requestId, uint256 batchSize);
+    event BatchRequested(uint256 indexed requestId, uint256 batchSize, euint64 totalIn, euint64 packedChecks);
 
     /**
      * @notice Emitted when a batch is successfully executed
@@ -174,10 +175,7 @@ contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
      * @param _router Address of the Uniswap V2 router
      * @dev All parameters must be non-zero addresses and valid contracts
      */
-    constructor(address _token0, address _token1, address _router, address initialOwner)
-        Ownable(initialOwner)
-        SepoliaConfig()
-    {
+    constructor(address _token0, address _token1, address _router, address initialOwner) Ownable(initialOwner) {
         if (_token0 == address(0)) revert ZeroAddress();
         if (_token1 == address(0)) revert ZeroAddress();
         if (_router == address(0)) revert ZeroAddress();
@@ -360,19 +358,21 @@ contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
                 ++i;
             }
         }
+
         euint64 packedChecks = PackedBool.packEboolArray(checks);
 
-        // Phase 3: Request decryption from FHE oracle
-        bytes32[] memory cts = new bytes32[](2);
-        cts[0] = FHE.toBytes32(totalIn);
-        cts[1] = FHE.toBytes32(packedChecks);
+        // Decrypt Total In and Pack Checks
+        FHE.makePubliclyDecryptable(totalIn);
+        FHE.makePubliclyDecryptable(packedChecks);
 
-        uint256 requestId = FHE.requestDecryption(cts, this.decryptionCallback.selector);
+        // TODO: Update This
+        uint256 requestId = uint256(keccak256(abi.encode(block.timestamp)));
 
         // Phase 4: Store batch information and prepare for callback
         Batch storage batch = batches[requestId];
         batch.totalResults = batchSize;
         batch.totalIn = totalIn;
+        batch.packedChecks = packedChecks;
         batch.isPending = true;
 
         // Store results and grant access to amounts
@@ -385,15 +385,14 @@ contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
         }
 
         totalBatches++;
-        emit BatchRequested(requestId, batchSize);
+        emit BatchRequested(requestId, batchSize, totalIn, packedChecks);
     }
 
     /**
      * @notice Callback function called by the FHE decryption oracle
      * @param requestId Unique identifier for the batch request
-     * @param totalIn Decrypted total input amount
-     * @param packedChecks Decrypted packed boolean array of pre-hook results
-     * @param signatures Array of signatures for verification
+     * @param abiEncodedResult Encoded result of the decryption
+     * @param decryptionProof Proof for the decryption
      * @dev This function is called by the FHE oracle after decryption
      *      It executes the actual swaps and distributes tokens to users
      *
@@ -412,20 +411,23 @@ contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
      *
      * @custom:security This function handles the actual token swaps and distributions
      */
-    function decryptionCallback(uint256 requestId, uint64 totalIn, uint64 packedChecks, bytes[] memory signatures)
+    function decryptionCallback(uint256 requestId, bytes memory abiEncodedResult, bytes memory decryptionProof)
         public
     {
-        Batch storage batch = batches[requestId];
+        bytes32[] memory cts = new bytes32[](2);
+        cts[0] = FHE.toBytes32(batches[requestId].totalIn);
+        cts[1] = FHE.toBytes32(batches[requestId].packedChecks);
 
-        // Verify signatures from the FHE oracle
-        FHE.checkSignatures(requestId, signatures);
+        FHE.checkSignatures(cts, abiEncodedResult, decryptionProof);
+
+        (uint64 totalIn, uint64 packedChecks) = abi.decode(abiEncodedResult, (uint64, uint64));
 
         // Validate batch state
-        if (!batch.isPending) {
+        if (!batches[requestId].isPending) {
             revert BatchAlreadyCompleted();
         }
 
-        if (batch.totalResults == 0) {
+        if (batches[requestId].totalResults == 0) {
             return;
         }
 
@@ -433,6 +435,7 @@ contract KoraExecutor is IKoraExecutor, Ownable, SepoliaConfig {
             return;
         }
 
+        Batch storage batch = batches[requestId];
         // Unpack pre-hook results
         bool[] memory preHookChecks = PackedBool.unpackBools(packedChecks, batch.totalResults);
 

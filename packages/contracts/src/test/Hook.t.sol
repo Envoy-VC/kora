@@ -2,14 +2,14 @@
 pragma solidity ^0.8.24;
 
 import {FHE, euint64, ebool, externalEbool} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 import {ISwapHook} from "../interfaces/ISwapHook.sol";
 import "../interfaces/IKoraExecutor.sol";
 
 import "../libraries/IntentLib.sol";
 
-contract HookTests is SepoliaConfig {
+contract HookTests is ZamaEthereumConfig {
     using IntentLib for IntentLib.Intent;
 
     event PreSwapResult(ebool result);
