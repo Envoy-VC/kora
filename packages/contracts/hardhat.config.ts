@@ -1,7 +1,6 @@
 import "@fhevm/hardhat-plugin";
 
 import * as dotenv from "dotenv";
-import type { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
 import "hardhat-deploy";
 
@@ -11,12 +10,10 @@ const MNEMONIC: string =
   process.env.MNEMONIC ??
   "test test test test test test test test test test test junk";
 
-const config: HardhatUserConfig = {
+const config = {
   defaultNetwork: "hardhat",
   etherscan: {
-    apiKey: {
-      sepolia: process.env.ETHERSCAN_API_KEY ?? "",
-    },
+    apiKey: process.env.ETHERSCAN_API_KEY ?? "",
   },
   gasReporter: {
     currency: "USD",

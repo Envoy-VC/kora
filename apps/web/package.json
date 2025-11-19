@@ -10,7 +10,7 @@
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/router-devtools": "^1.131.27",
     "@wagmi/core": "^2.19.0",
-    "@zama-fhe/relayer-sdk": "^0.1.2",
+    "@zama-fhe/relayer-sdk": "0.3.0-5",
     "convex": "^1.26.1",
     "date-fns": "^4.1.0",
     "lucide-react": "0.422.0",

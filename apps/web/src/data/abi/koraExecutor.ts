@@ -1,705 +1,726 @@
-export const koraExecutorAbi = [
+export const koraExecutorAbi =  [
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "address",
-        name: "_token0",
-        type: "address",
+        "internalType": "address",
+        "name": "_token0",
+        "type": "address"
       },
       {
-        internalType: "address",
-        name: "_token1",
-        type: "address",
+        "internalType": "address",
+        "name": "_token1",
+        "type": "address"
       },
       {
-        internalType: "address",
-        name: "_router",
-        type: "address",
+        "internalType": "address",
+        "name": "_router",
+        "type": "address"
       },
       {
-        internalType: "address",
-        name: "initialOwner",
-        type: "address",
-      },
+        "internalType": "address",
+        "name": "initialOwner",
+        "type": "address"
+      }
     ],
-    stateMutability: "nonpayable",
-    type: "constructor",
+    "stateMutability": "nonpayable",
+    "type": "constructor"
   },
   {
-    inputs: [],
-    name: "BatchAlreadyCompleted",
-    type: "error",
+    "inputs": [],
+    "name": "BatchAlreadyCompleted",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "BatchSizeExceedsMaximum",
-    type: "error",
+    "inputs": [],
+    "name": "BatchSizeExceedsMaximum",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "ContractPaused",
-    type: "error",
+    "inputs": [],
+    "name": "ContractPaused",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "HandlesAlreadySavedForRequestID",
-    type: "error",
+    "inputs": [],
+    "name": "InvalidKMSSignatures",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "HookNotAContract",
-    type: "error",
+    "inputs": [],
+    "name": "NonExistentBatch",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "InvalidKMSSignatures",
-    type: "error",
+    "inputs": [],
+    "name": "NotAContract",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "NoHandleFoundForRequestID",
-    type: "error",
-  },
-  {
-    inputs: [],
-    name: "NonExistentBatch",
-    type: "error",
-  },
-  {
-    inputs: [
+    "inputs": [
       {
-        internalType: "address",
-        name: "owner",
-        type: "address",
-      },
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      }
     ],
-    name: "OwnableInvalidOwner",
-    type: "error",
+    "name": "OwnableInvalidOwner",
+    "type": "error"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "address",
-        name: "account",
-        type: "address",
-      },
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
     ],
-    name: "OwnableUnauthorizedAccount",
-    type: "error",
+    "name": "OwnableUnauthorizedAccount",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "SwapDeadlineExpired",
-    type: "error",
+    "inputs": [],
+    "name": "SwapDeadlineExpired",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "TooManyHooks",
-    type: "error",
+    "inputs": [],
+    "name": "TooManyHooks",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "UnsupportedHandleType",
-    type: "error",
+    "inputs": [],
+    "name": "ZamaProtocolUnsupported",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "ZeroAddress",
-    type: "error",
+    "inputs": [],
+    "name": "ZeroAddress",
+    "type": "error"
   },
   {
-    inputs: [],
-    name: "ZeroSwapAmount",
-    type: "error",
+    "inputs": [],
+    "name": "ZeroSwapAmount",
+    "type": "error"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "uint256",
-        name: "requestId",
-        type: "uint256",
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "requestId",
+        "type": "uint256"
       },
       {
-        indexed: false,
-        internalType: "uint256",
-        name: "totalProcessed",
-        type: "uint256",
-      },
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "totalProcessed",
+        "type": "uint256"
+      }
     ],
-    name: "BatchExecuted",
-    type: "event",
+    "name": "BatchExecuted",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "uint256",
-        name: "requestId",
-        type: "uint256",
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "requestId",
+        "type": "uint256"
       },
       {
-        indexed: false,
-        internalType: "uint256",
-        name: "batchSize",
-        type: "uint256",
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "batchSize",
+        "type": "uint256"
       },
+      {
+        "indexed": false,
+        "internalType": "euint64",
+        "name": "totalIn",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "euint64",
+        "name": "packedChecks",
+        "type": "bytes32"
+      }
     ],
-    name: "BatchRequested",
-    type: "event",
+    "name": "BatchRequested",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "uint256",
-        name: "requestID",
-        type: "uint256",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "intentId",
+        "type": "bytes32"
       },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "strategyId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+      }
     ],
-    name: "DecryptionFulfilled",
-    type: "event",
+    "name": "IntentAccepted",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "intentId",
-        type: "bytes32",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "intentId",
+        "type": "bytes32"
       },
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "strategyId",
-        type: "bytes32",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "strategyId",
+        "type": "bytes32"
       },
       {
-        indexed: true,
-        internalType: "address",
-        name: "user",
-        type: "address",
+        "indexed": true,
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
       },
+      {
+        "indexed": false,
+        "internalType": "bytes",
+        "name": "revertData",
+        "type": "bytes"
+      }
     ],
-    name: "IntentAccepted",
-    type: "event",
+    "name": "IntentRejected",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "intentId",
-        type: "bytes32",
+        "indexed": true,
+        "internalType": "address",
+        "name": "previousOwner",
+        "type": "address"
       },
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "strategyId",
-        type: "bytes32",
-      },
-      {
-        indexed: true,
-        internalType: "address",
-        name: "user",
-        type: "address",
-      },
-      {
-        indexed: false,
-        internalType: "bytes",
-        name: "revertData",
-        type: "bytes",
-      },
+        "indexed": true,
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      }
     ],
-    name: "IntentRejected",
-    type: "event",
+    "name": "OwnershipTransferred",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "address",
-        name: "previousOwner",
-        type: "address",
+        "indexed": true,
+        "internalType": "bool",
+        "name": "paused",
+        "type": "bool"
       },
       {
-        indexed: true,
-        internalType: "address",
-        name: "newOwner",
-        type: "address",
-      },
+        "indexed": true,
+        "internalType": "address",
+        "name": "caller",
+        "type": "address"
+      }
     ],
-    name: "OwnershipTransferred",
-    type: "event",
+    "name": "PauseStateChanged",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "bool",
-        name: "paused",
-        type: "bool",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "intentId",
+        "type": "bytes32"
       },
       {
-        indexed: true,
-        internalType: "address",
-        name: "caller",
-        type: "address",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "strategyId",
+        "type": "bytes32"
       },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "hook",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes",
+        "name": "revertData",
+        "type": "bytes"
+      }
     ],
-    name: "PauseStateChanged",
-    type: "event",
+    "name": "PostHookFailed",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "intentId",
-        type: "bytes32",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "intentId",
+        "type": "bytes32"
       },
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "strategyId",
-        type: "bytes32",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "strategyId",
+        "type": "bytes32"
       },
       {
-        indexed: true,
-        internalType: "address",
-        name: "hook",
-        type: "address",
+        "indexed": true,
+        "internalType": "address",
+        "name": "hook",
+        "type": "address"
       },
       {
-        indexed: false,
-        internalType: "bytes",
-        name: "revertData",
-        type: "bytes",
-      },
+        "indexed": false,
+        "internalType": "bytes",
+        "name": "revertData",
+        "type": "bytes"
+      }
     ],
-    name: "PostHookFailed",
-    type: "event",
+    "name": "PreHookFailed",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "intentId",
-        type: "bytes32",
+        "indexed": false,
+        "internalType": "bytes32[]",
+        "name": "handlesList",
+        "type": "bytes32[]"
       },
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "strategyId",
-        type: "bytes32",
-      },
-      {
-        indexed: true,
-        internalType: "address",
-        name: "hook",
-        type: "address",
-      },
-      {
-        indexed: false,
-        internalType: "bytes",
-        name: "revertData",
-        type: "bytes",
-      },
+        "indexed": false,
+        "internalType": "bytes",
+        "name": "abiEncodedCleartexts",
+        "type": "bytes"
+      }
     ],
-    name: "PreHookFailed",
-    type: "event",
+    "name": "PublicDecryptionVerified",
+    "type": "event"
   },
   {
-    anonymous: false,
-    inputs: [
+    "anonymous": false,
+    "inputs": [
       {
-        indexed: true,
-        internalType: "bytes32",
-        name: "strategyId",
-        type: "bytes32",
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "strategyId",
+        "type": "bytes32"
       },
       {
-        components: [
+        "components": [
           {
-            internalType: "address",
-            name: "user",
-            type: "address",
+            "internalType": "address",
+            "name": "user",
+            "type": "address"
           },
           {
-            internalType: "uint64",
-            name: "timestamp",
-            type: "uint64",
+            "internalType": "uint64",
+            "name": "timestamp",
+            "type": "uint64"
           },
           {
-            internalType: "address[]",
-            name: "hooks",
-            type: "address[]",
-          },
+            "internalType": "address[]",
+            "name": "hooks",
+            "type": "address[]"
+          }
         ],
-        indexed: false,
-        internalType: "struct Strategy",
-        name: "strategy",
-        type: "tuple",
-      },
+        "indexed": false,
+        "internalType": "struct Strategy",
+        "name": "strategy",
+        "type": "tuple"
+      }
     ],
-    name: "StrategyCreated",
-    type: "event",
+    "name": "StrategyCreated",
+    "type": "event"
   },
   {
-    stateMutability: "payable",
-    type: "fallback",
+    "stateMutability": "payable",
+    "type": "fallback"
   },
   {
-    inputs: [],
-    name: "MAX_BATCH_SIZE",
-    outputs: [
+    "inputs": [],
+    "name": "MAX_BATCH_SIZE",
+    "outputs": [
       {
-        internalType: "uint256",
-        name: "",
-        type: "uint256",
-      },
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "MAX_HOOKS_PER_STRATEGY",
-    outputs: [
+    "inputs": [],
+    "name": "MAX_HOOKS_PER_STRATEGY",
+    "outputs": [
       {
-        internalType: "uint256",
-        name: "",
-        type: "uint256",
-      },
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "MIN_SWAP_DEADLINE_BUFFER",
-    outputs: [
+    "inputs": [],
+    "name": "MIN_SWAP_DEADLINE_BUFFER",
+    "outputs": [
       {
-        internalType: "uint256",
-        name: "",
-        type: "uint256",
-      },
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "uint256",
-        name: "",
-        type: "uint256",
-      },
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
     ],
-    name: "batches",
-    outputs: [
+    "name": "batches",
+    "outputs": [
       {
-        internalType: "uint256",
-        name: "totalResults",
-        type: "uint256",
+        "internalType": "uint256",
+        "name": "totalResults",
+        "type": "uint256"
       },
       {
-        internalType: "euint64",
-        name: "totalIn",
-        type: "bytes32",
+        "internalType": "euint64",
+        "name": "totalIn",
+        "type": "bytes32"
       },
       {
-        internalType: "bool",
-        name: "isPending",
-        type: "bool",
+        "internalType": "euint64",
+        "name": "packedChecks",
+        "type": "bytes32"
       },
+      {
+        "internalType": "bool",
+        "name": "isPending",
+        "type": "bool"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "address",
-        name: "user",
-        type: "address",
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
       },
       {
-        internalType: "bytes32",
-        name: "salt",
-        type: "bytes32",
-      },
+        "internalType": "bytes32",
+        "name": "salt",
+        "type": "bytes32"
+      }
     ],
-    name: "computeStrategyId",
-    outputs: [
+    "name": "computeStrategyId",
+    "outputs": [
       {
-        internalType: "bytes32",
-        name: "",
-        type: "bytes32",
-      },
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [],
+    "name": "confidentialProtocolId",
+    "outputs": [
       {
-        internalType: "address",
-        name: "user",
-        type: "address",
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
       },
       {
-        components: [
+        "components": [
           {
-            internalType: "address",
-            name: "hook",
-            type: "address",
+            "internalType": "address",
+            "name": "hook",
+            "type": "address"
           },
           {
-            internalType: "bytes",
-            name: "data",
-            type: "bytes",
-          },
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
         ],
-        internalType: "struct SwapHook[]",
-        name: "hooks",
-        type: "tuple[]",
+        "internalType": "struct SwapHook[]",
+        "name": "hooks",
+        "type": "tuple[]"
       },
       {
-        internalType: "bytes32",
-        name: "salt",
-        type: "bytes32",
-      },
+        "internalType": "bytes32",
+        "name": "salt",
+        "type": "bytes32"
+      }
     ],
-    name: "createStrategy",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "name": "createStrategy",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "uint256",
-        name: "requestId",
-        type: "uint256",
+        "internalType": "uint256",
+        "name": "requestId",
+        "type": "uint256"
       },
       {
-        internalType: "uint64",
-        name: "totalIn",
-        type: "uint64",
+        "internalType": "bytes",
+        "name": "abiEncodedResult",
+        "type": "bytes"
       },
       {
-        internalType: "uint64",
-        name: "packedChecks",
-        type: "uint64",
-      },
-      {
-        internalType: "bytes[]",
-        name: "signatures",
-        type: "bytes[]",
-      },
+        "internalType": "bytes",
+        "name": "decryptionProof",
+        "type": "bytes"
+      }
     ],
-    name: "decryptionCallback",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "name": "decryptionCallback",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        components: [
+        "components": [
           {
-            internalType: "bytes32",
-            name: "intentId",
-            type: "bytes32",
+            "internalType": "bytes32",
+            "name": "intentId",
+            "type": "bytes32"
           },
           {
-            internalType: "bytes32",
-            name: "strategyId",
-            type: "bytes32",
+            "internalType": "bytes32",
+            "name": "strategyId",
+            "type": "bytes32"
           },
           {
-            internalType: "externalEuint64",
-            name: "amount0",
-            type: "bytes32",
+            "internalType": "externalEuint64",
+            "name": "amount0",
+            "type": "bytes32"
           },
           {
-            internalType: "bytes",
-            name: "inputProof",
-            type: "bytes",
-          },
+            "internalType": "bytes",
+            "name": "inputProof",
+            "type": "bytes"
+          }
         ],
-        internalType: "struct IntentLib.IntentExternal[]",
-        name: "intents",
-        type: "tuple[]",
-      },
+        "internalType": "struct IntentLib.IntentExternal[]",
+        "name": "intents",
+        "type": "tuple[]"
+      }
     ],
-    name: "executeBatch",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "name": "executeBatch",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "owner",
-    outputs: [
+    "inputs": [],
+    "name": "owner",
+    "outputs": [
       {
-        internalType: "address",
-        name: "",
-        type: "address",
-      },
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "pause",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "inputs": [],
+    "name": "pause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "paused",
-    outputs: [
+    "inputs": [],
+    "name": "paused",
+    "outputs": [
       {
-        internalType: "bool",
-        name: "",
-        type: "bool",
-      },
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "renounceOwnership",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "inputs": [],
+    "name": "renounceOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "router",
-    outputs: [
+    "inputs": [],
+    "name": "router",
+    "outputs": [
       {
-        internalType: "contract IUniswapV2Router02",
-        name: "",
-        type: "address",
-      },
+        "internalType": "contract IUniswapV2Router02",
+        "name": "",
+        "type": "address"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "bytes32",
-        name: "",
-        type: "bytes32",
-      },
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
     ],
-    name: "strategies",
-    outputs: [
+    "name": "strategies",
+    "outputs": [
       {
-        internalType: "address",
-        name: "user",
-        type: "address",
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
       },
       {
-        internalType: "uint64",
-        name: "timestamp",
-        type: "uint64",
-      },
+        "internalType": "uint64",
+        "name": "timestamp",
+        "type": "uint64"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "token0",
-    outputs: [
+    "inputs": [],
+    "name": "token0",
+    "outputs": [
       {
-        internalType: "contract EncryptedERC20",
-        name: "",
-        type: "address",
-      },
+        "internalType": "contract EncryptedERC20",
+        "name": "",
+        "type": "address"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "token1",
-    outputs: [
+    "inputs": [],
+    "name": "token1",
+    "outputs": [
       {
-        internalType: "contract EncryptedERC20",
-        name: "",
-        type: "address",
-      },
+        "internalType": "contract EncryptedERC20",
+        "name": "",
+        "type": "address"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "totalBatches",
-    outputs: [
+    "inputs": [],
+    "name": "totalBatches",
+    "outputs": [
       {
-        internalType: "uint256",
-        name: "",
-        type: "uint256",
-      },
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "totalStrategies",
-    outputs: [
+    "inputs": [],
+    "name": "totalStrategies",
+    "outputs": [
       {
-        internalType: "uint256",
-        name: "",
-        type: "uint256",
-      },
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
     ],
-    stateMutability: "view",
-    type: "function",
+    "stateMutability": "view",
+    "type": "function"
   },
   {
-    inputs: [
+    "inputs": [
       {
-        internalType: "address",
-        name: "newOwner",
-        type: "address",
-      },
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      }
     ],
-    name: "transferOwnership",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    inputs: [],
-    name: "unpause",
-    outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    "inputs": [],
+    "name": "unpause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
-    stateMutability: "payable",
-    type: "receive",
-  },
+    "stateMutability": "payable",
+    "type": "receive"
+  }
 ] as const;

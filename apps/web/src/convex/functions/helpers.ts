@@ -1,10 +1,16 @@
 "use node";
 
 import {
+  createInstance,
+  type FhevmInstance,
+  SepoliaConfig,
+} from "@zama-fhe/relayer-sdk/node";
+import {
   createWalletClient,
   type Hex,
   http,
   keccak256,
+  parseEventLogs,
   toHex,
   type WalletClient,
 } from "viem";
@@ -46,6 +52,38 @@ export const executeStrategies = async (strategies: Strategy[]) => {
     chain: sepolia,
     functionName: "executeBatch",
   });
-  await waitForTransactionReceipt(walletClient, { hash });
-  return hash;
+  const receipt = await waitForTransactionReceipt(walletClient, { hash });
+
+  const parsedLogs = parseEventLogs({
+    abi: koraExecutorAbi,
+    logs: receipt.logs,
+  });
+
+  const requestLog = parsedLogs.find(
+    (log) => log.eventName === "BatchRequested",
+  );
+
+  if (!requestLog) throw new Error("BatchExecuted event not found");
+
+  const { requestId, totalIn, packedChecks } = requestLog.args;
+
+  const fhevm: FhevmInstance = await createInstance(SepoliaConfig);
+
+  const results = await fhevm.publicDecrypt([totalIn, packedChecks]);
+
+  const abiEncodedClearValues = results.abiEncodedClearValues as Hex;
+  const decryptionProof = results.decryptionProof as Hex;
+
+  const callbackTx = await writeContract(walletClient, {
+    abi: koraExecutorAbi,
+    account,
+    address: process.env.KORA_EXECUTOR_ADDRESS as Hex,
+    args: [requestId, abiEncodedClearValues, decryptionProof],
+    chain: sepolia,
+    functionName: "decryptionCallback",
+  });
+
+  await waitForTransactionReceipt(walletClient, { hash: callbackTx });
+
+  return callbackTx;
 };

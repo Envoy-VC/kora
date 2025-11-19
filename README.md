@@ -213,15 +213,15 @@ Kora has been deployed on Ethereum Sepolia Testnet.
 
 | Contract | Address |
 | --- | --- |
-| KoraExecutor | [0xa7fEA89845f65608eb02Ee768949Ac7C32ae83b3](https://sepolia.etherscan.io/address/0xa7fEA89845f65608eb02Ee768949Ac7C32ae83b3) |
-| USDC |[0x55922139468662dBB05fde86cce4f08d08Db33F3](https://sepolia.etherscan.io/address/0x55922139468662dBB05fde86cce4f08d08Db33F3)  |
-| WETH | [0xFDEC6aD96E24316d9C305db3E29e977aE6b629B5](https://sepolia.etherscan.io/address/0xFDEC6aD96E24316d9C305db3E29e977aE6b629B5) |
-| eUSDC | [0xCEd8Cc99597E9F5A59Ab4B24253bB7F2ADcdF1A7](https://sepolia.etherscan.io/address/0xCEd8Cc99597E9F5A59Ab4B24253bB7F2ADcdF1A7) |
-| eWETH | [0xd5a63Af1FCA951793519D572F485125CcDb92b3d](https://sepolia.etherscan.io/address/0xd5a63Af1FCA951793519D572F485125CcDb92b3d) |
-| BudgetHook | [0x9054Af6f1FAB2975f6d148B6ff21cae1D104830C](https://sepolia.etherscan.io/address/0x9054Af6f1FAB2975f6d148B6ff21cae1D104830C) |
-| PurchaseAmountHook | [0x83723D8bb09Ca8E05Ce4B659c99a1D44737EafA2](https://sepolia.etherscan.io/address/0x83723D8bb09Ca8E05Ce4B659c99a1D44737EafA2) |
-| TimeframeHook | [0x2C2a201Ac482343393CE8d000139BE83846dffDF](https://sepolia.etherscan.io/address/0x2C2a201Ac482343393CE8d000139BE83846dffDF) |
-| FrequencyHook | [0x1C68D590D1CdB7ce071456D89529052Ce3B94C54](https://sepolia.etherscan.io/address/0x1C68D590D1CdB7ce071456D89529052Ce3B94C54) |
+| KoraExecutor | [0xf699607145CEeE364EA7BD82B656B6E167518bF5](https://sepolia.etherscan.io/address/0xf699607145CEeE364EA7BD82B656B6E167518bF5) |
+| USDC |[0x006fF8309C4384171EEA16a01d2fa3b63e1bD778](https://sepolia.etherscan.io/address/0x006fF8309C4384171EEA16a01d2fa3b63e1bD778)  |
+| WETH | [0xD2eAA8Cfa269F66b7604c28fA0cfE1062a969ED0](https://sepolia.etherscan.io/address/0xD2eAA8Cfa269F66b7604c28fA0cfE1062a969ED0) |
+| eUSDC | [0x89418DB22C3Cb32E3e33b1B83aC658fB0B8d6D34](https://sepolia.etherscan.io/address/0x89418DB22C3Cb32E3e33b1B83aC658fB0B8d6D34) |
+| eWETH | [0xEE029e11343551d52fab4a6513D1637D28e43Dc1](https://sepolia.etherscan.io/address/0xEE029e11343551d52fab4a6513D1637D28e43Dc1) |
+| BudgetHook | [0x90aB31A738f27994Fc911ccD55AeCDB630e75C0f](https://sepolia.etherscan.io/address/0x90aB31A738f27994Fc911ccD55AeCDB630e75C0f) |
+| PurchaseAmountHook | [0x2e46532420c18f4e39B822995F300AF40419287f](https://sepolia.etherscan.io/address/0x2e46532420c18f4e39B822995F300AF40419287f) |
+| TimeframeHook | [0x1d99E812B871111F21B4351cEbdd140573A6C93c](https://sepolia.etherscan.io/address/0x1d99E812B871111F21B4351cEbdd140573A6C93c) |
+| FrequencyHook | [0xBAc099d874fa5A66DD63ffeBb5e650bF85B216d3](https://sepolia.etherscan.io/address/0xBAc099d874fa5A66DD63ffeBb5e650bF85B216d3) |
 
 ## Testing
 

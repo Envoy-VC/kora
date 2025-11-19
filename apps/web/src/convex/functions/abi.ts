@@ -42,27 +42,17 @@ export const koraExecutorAbi = [
   },
   {
     inputs: [],
-    name: "HandlesAlreadySavedForRequestID",
-    type: "error",
-  },
-  {
-    inputs: [],
-    name: "HookNotAContract",
-    type: "error",
-  },
-  {
-    inputs: [],
     name: "InvalidKMSSignatures",
     type: "error",
   },
   {
     inputs: [],
-    name: "NoHandleFoundForRequestID",
+    name: "NonExistentBatch",
     type: "error",
   },
   {
     inputs: [],
-    name: "NonExistentBatch",
+    name: "NotAContract",
     type: "error",
   },
   {
@@ -99,7 +89,7 @@ export const koraExecutorAbi = [
   },
   {
     inputs: [],
-    name: "UnsupportedHandleType",
+    name: "ZamaProtocolUnsupported",
     type: "error",
   },
   {
@@ -146,21 +136,20 @@ export const koraExecutorAbi = [
         name: "batchSize",
         type: "uint256",
       },
-    ],
-    name: "BatchRequested",
-    type: "event",
-  },
-  {
-    anonymous: false,
-    inputs: [
       {
-        indexed: true,
-        internalType: "uint256",
-        name: "requestID",
-        type: "uint256",
+        indexed: false,
+        internalType: "euint64",
+        name: "totalIn",
+        type: "bytes32",
+      },
+      {
+        indexed: false,
+        internalType: "euint64",
+        name: "packedChecks",
+        type: "bytes32",
       },
     ],
-    name: "DecryptionFulfilled",
+    name: "BatchRequested",
     type: "event",
   },
   {
@@ -323,6 +312,25 @@ export const koraExecutorAbi = [
     anonymous: false,
     inputs: [
       {
+        indexed: false,
+        internalType: "bytes32[]",
+        name: "handlesList",
+        type: "bytes32[]",
+      },
+      {
+        indexed: false,
+        internalType: "bytes",
+        name: "abiEncodedCleartexts",
+        type: "bytes",
+      },
+    ],
+    name: "PublicDecryptionVerified",
+    type: "event",
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
         indexed: true,
         internalType: "bytes32",
         name: "strategyId",
@@ -419,6 +427,11 @@ export const koraExecutorAbi = [
         type: "bytes32",
       },
       {
+        internalType: "euint64",
+        name: "packedChecks",
+        type: "bytes32",
+      },
+      {
         internalType: "bool",
         name: "isPending",
         type: "bool",
@@ -446,6 +459,19 @@ export const koraExecutorAbi = [
         internalType: "bytes32",
         name: "",
         type: "bytes32",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "confidentialProtocolId",
+    outputs: [
+      {
+        internalType: "uint256",
+        name: "",
+        type: "uint256",
       },
     ],
     stateMutability: "view",
@@ -494,19 +520,14 @@ export const koraExecutorAbi = [
         type: "uint256",
       },
       {
-        internalType: "uint64",
-        name: "totalIn",
-        type: "uint64",
+        internalType: "bytes",
+        name: "abiEncodedResult",
+        type: "bytes",
       },
       {
-        internalType: "uint64",
-        name: "packedChecks",
-        type: "uint64",
-      },
-      {
-        internalType: "bytes[]",
-        name: "signatures",
-        type: "bytes[]",
+        internalType: "bytes",
+        name: "decryptionProof",
+        type: "bytes",
       },
     ],
     name: "decryptionCallback",

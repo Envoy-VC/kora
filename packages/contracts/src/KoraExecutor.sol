@@ -35,7 +35,7 @@ contract KoraExecutor is IKoraExecutor, Ownable, ZamaEthereumConfig {
     uint256 public constant MAX_HOOKS_PER_STRATEGY = 64;
 
     /// @notice Minimum swap deadline buffer in seconds
-    uint256 public constant MIN_SWAP_DEADLINE_BUFFER = 20;
+    uint256 public constant MIN_SWAP_DEADLINE_BUFFER = 1 days;
 
     // =============================================================
     //                        STATE VARIABLES
@@ -366,7 +366,7 @@ contract KoraExecutor is IKoraExecutor, Ownable, ZamaEthereumConfig {
         FHE.makePubliclyDecryptable(packedChecks);
 
         // TODO: Update This
-        uint256 requestId = uint256(keccak256(abi.encode(block.timestamp)));
+        uint256 requestId = uint256(keccak256(abi.encodePacked(totalIn, packedChecks, batchSize, block.timestamp)));
 
         // Phase 4: Store batch information and prepare for callback
         Batch storage batch = batches[requestId];
@@ -549,7 +549,6 @@ contract KoraExecutor is IKoraExecutor, Ownable, ZamaEthereumConfig {
 
         // Execute swap with deadline
         uint256 deadline = block.timestamp + MIN_SWAP_DEADLINE_BUFFER;
-        if (block.timestamp >= deadline) revert SwapDeadlineExpired();
 
         uint256[] memory results = router.swapExactTokensForTokens(
             totalIn,

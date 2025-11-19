@@ -8,15 +8,19 @@ import {
   timeframeHookAbi,
 } from "../abi";
 
-const usdcAddress = "0x55922139468662dBB05fde86cce4f08d08Db33F3";
-const wethAddress = "0xFDEC6aD96E24316d9C305db3E29e977aE6b629B5";
-const eUSDCAddress = "0xCEd8Cc99597E9F5A59Ab4B24253bB7F2ADcdF1A7";
-const eWETHAddress = "0xd5a63Af1FCA951793519D572F485125CcDb92b3d";
-const budgetHookAddress = "0x9054Af6f1FAB2975f6d148B6ff21cae1D104830C";
-const purchaseAmountHookAddress = "0x83723D8bb09Ca8E05Ce4B659c99a1D44737EafA2";
-const timeframeHookAddress = "0x2C2a201Ac482343393CE8d000139BE83846dffDF";
-const frequencyHookAddress = "0x1C68D590D1CdB7ce071456D89529052Ce3B94C54";
-const koraExecutorAddress = "0xa7fEA89845f65608eb02Ee768949Ac7C32ae83b3";
+const usdcAddress = "0x006fF8309C4384171EEA16a01d2fa3b63e1bD778";
+const wethAddress = "0xD2eAA8Cfa269F66b7604c28fA0cfE1062a969ED0";
+const eUSDCAddress = "0x89418DB22C3Cb32E3e33b1B83aC658fB0B8d6D34";
+const eWETHAddress = "0xEE029e11343551d52fab4a6513D1637D28e43Dc1";
+// const pairAddress = "0x9D8a0f0d9B4a377156C8005b2C123fD13547e401";
+const budgetHookAddress = "0x90aB31A738f27994Fc911ccD55AeCDB630e75C0f";
+const purchaseAmountHookAddress = "0x2e46532420c18f4e39B822995F300AF40419287f";
+const timeframeHookAddress = "0x1d99E812B871111F21B4351cEbdd140573A6C93c";
+const frequencyHookAddress = "0xBAc099d874fa5A66DD63ffeBb5e650bF85B216d3";
+const koraExecutorAddress = "0xf699607145CEeE364EA7BD82B656B6E167518bF5";
+// const deployerAddress = "0x9A36a8EDAF9605F7D4dDC72F4D81463fb6f841d8";
+// const sepoliaUniswapV2RouterAddress =
+//   "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3";
 
 export const Contracts = {
   eUSDC: {

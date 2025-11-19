@@ -1,3 +1,4 @@
+// import { verifyContract } from "@nomicfoundation/hardhat-verify";
 import { ethers, run } from "hardhat";
 import type { HardhatRuntimeEnvironment } from "hardhat/types";
 import type { DeployFunction } from "hardhat-deploy/types";
